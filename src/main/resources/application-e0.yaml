@@ -1,0 +1,4 @@
+temporal:
+  namespace: ${TEMPORAL_NAMESPACE:default}
+  transaction-task-queue: ${TEMPORAL_TRANSACTION_TASK_QUEUE:transaction-task-queue}
+  target: ${TEMPORAL_SERVER_URL:localhost:7233}
