@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: demo
+  config:
+    import: optional:file:.env[.properties]
+
+temporal:
+  namespace: ${TEMPORAL_NAMESPACE}
+  transaction-task-queue: ${TEMPORAL_TRANSACTION_TASK_QUEUE}
+  target: ${TEMPORAL_SERVER_URL}
