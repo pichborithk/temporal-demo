@@ -1,9 +1,10 @@
 package dev.pichborith.temporal.demo.activity;
 
 import dev.pichborith.temporal.demo.dto.TransactionRequest;
-import dev.pichborith.temporal.demo.exception.FatalFailureException;
+//import dev.pichborith.temporal.demo.exception.FatalFailureException;
 import dev.pichborith.temporal.demo.exception.TemporaryFailureException;
 import dev.pichborith.temporal.demo.model.User;
+import io.temporal.failure.ApplicationFailure;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -34,7 +35,8 @@ public class WithdrawActivityImpl implements WithdrawActivity {
       && !user.getIsRestricted();
 
     if (!isAllowWithdraw) {
-      throw new FatalFailureException("Withdraw Failed");
+//      throw new FatalFailureException("Withdraw Failed");
+      throw ApplicationFailure.newFailure("Invalid User", "ERROR");
     }
 
     log.info("Withdraw Success");

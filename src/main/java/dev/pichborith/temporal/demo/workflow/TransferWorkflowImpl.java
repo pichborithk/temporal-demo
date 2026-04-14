@@ -30,7 +30,8 @@ public class TransferWorkflowImpl implements TransferWorkflow {
       .setStartToCloseTimeout(Duration.ofSeconds(10))
       .setRetryOptions(RetryOptions.newBuilder()
                          .setMaximumAttempts(3)
-                         .setDoNotRetry(FatalFailureException.class.getName())
+//                         .setDoNotRetry(FatalFailureException.class.getName())
+                         .setDoNotRetry("ERROR")
                          .setInitialInterval(Duration.ofSeconds(5))
                          .build())
       .build();
